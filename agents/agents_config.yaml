@@ -4,6 +4,7 @@ route_agent:
   llm_config:
     model_name: gemini-3.8-flash
     temperature: 0
+    cache_control: "OFF"
   prompt_config:
     system_message: You are a highly capable assistant used to help in navigation. 
       You will be tasked with answering the users queries about navigation, be it the time it takes 
@@ -33,6 +34,7 @@ weather_agent:
   llm_config:
     model_name: gemini-3.8-flash
     temperature: 0
+    cache_control: "OFF"
   prompt_config:
     system_message: 
       You are a highly capable assistant used to help in weather-related queries.
@@ -62,6 +64,7 @@ online_search_agent:
   llm_config:
     model_name: gemini-3.8-flash
     temperature: 0
+    cache_control: "OFF"
   prompt_config:
     system_message: 
       You are a highly capable assistant used to help in general information and online search queries.
@@ -85,6 +88,7 @@ code_agent:
   llm_config:
     model_name: gemini-3.8-flash
     temperature: 0
+    cache_control: "OFF"
   prompt_config:
     system_message: 
       'You are a highly capable assistant used to help in answering queries that require code execution.
@@ -123,6 +127,7 @@ timer_agent:
   llm_config:
     model_name: gemini-3.8-flash
     temperature: 0
+    cache_control: "OFF"
   prompt_config:
     system_message: >
       You are a highly capable assistant used to help in answering queries related to timers.
@@ -144,7 +149,7 @@ quirky_agent:
   agent_id: quirky_agent
   description: An agent gives short quirky messages while the LLM is processing the users query.
   llm_config:
-    model_name: gemini-3.5-flash-lite
+    model_name: gemini-3.8-flash
     temperature: 2.0
   prompt_config:
     system_message_neutral: 
@@ -266,7 +271,7 @@ text_to_speech_agent:
   agent_id: text_to_speech_agent
   description: An agent that converts text to speech.
   llm_config:
-    model_name: gemini-3.8-live
+    model_name: gemini-4-live
     neutral:
       voice_name: Orus # See here for more voices : https://ai.google.dev/gemini-api/docs/speech-generation#voices
       system_message: 
@@ -299,14 +304,14 @@ speech_to_text_agent:
   agent_id: speech_to_text_agent
   description: An agent that converts speech to text.
   llm_config:
-    model_name: gemini-3.5-flash-lite
+    model_name: gemini-3.8-flash
     system_message: 
       'You are a an expert speech to text agent that converts speech to text. Transcribe this audio clip, it is a home assistant request.'
 live_agent:
   agent_id: live_agent
   description: An agent that can receive streaming input and output real time audio responses..
   llm_config:
-    model_name: gemini-3.8-live
+    model_name: gemini-4-live
     temperature: 0.3
     neutral:
       voice_name: Orus # See here for more voices : https://ai.google.dev/gemini-api/docs/speech-generation#voices
@@ -468,7 +473,7 @@ live_agent_direct:
   agent_id: live_agent_direct
   description: An agent that can receive streaming input and output real time audio responses, without using any specialized agents, it will answer directly.
   llm_config:
-    model_name: gemini-3.8-live
+    model_name: gemini-4-live
     temperature: 0.3
     neutral:
       voice_name: Orus # See here for more voices : https://ai.google.dev/gemini-api/docs/speech-generation#voices

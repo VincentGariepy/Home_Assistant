@@ -117,15 +117,27 @@ def _tool_calling_agent(agent_data: AgentInitData, messages: list[BaseMessage] |
     messages = add_messages(messages, llm_response)
     return messages
 
+def _create_llm_with_tools(llm_config: dict, tools: list):
+    llm = ChatGoogleGenerativeAI(
+        google_api_key=AI_API_KEY,
+        model=llm_config['model_name'],
+        temperature=llm_config['temperature'],
+    )
+    bind_kwargs = {}
+    cache_control = llm_config.get('cache_control')
+    if cache_control is False or (isinstance(cache_control, str) and cache_control.upper() == 'OFF'):
+        bind_kwargs['http_options'] = {
+            'extra_body': {'cacheControl': {'mode': 'OFF'}}
+        }
+    return llm.bind_tools(tools, **bind_kwargs)
+
+
 def _init_route_agent():
     route_agent_config = config['route_agent']
-    llm = ChatGoogleGenerativeAI(google_api_key=AI_API_KEY, 
-                                model=route_agent_config['llm_config']['model_name'],
-                                temperature=route_agent_config['llm_config']['temperature'])
     tools = [get_route]
 
     tools_by_name = {tool.name: tool for tool in tools}
-    llm_with_tools = llm.bind_tools(tools)
+    llm_with_tools = _create_llm_with_tools(route_agent_config['llm_config'], tools)
 
 
     system_prompt = route_agent_config['prompt_config']['system_message'].format(str(list(ADDRESSES.keys())))
@@ -142,13 +154,10 @@ def route_agent(messages: list[BaseMessage] | str):
 
 def _init_weather_agent():
     weather_agent_config = config['weather_agent']
-    llm = ChatGoogleGenerativeAI(google_api_key=AI_API_KEY, 
-                                model=weather_agent_config['llm_config']['model_name'],
-                                temperature=weather_agent_config['llm_config']['temperature'])
     tools = [get_current_weather, get_daily_weather, get_hourly_weather]
 
     tools_by_name = {tool.name: tool for tool in tools}
-    llm_with_tools = llm.bind_tools(tools)
+    llm_with_tools = _create_llm_with_tools(weather_agent_config['llm_config'], tools)
 
 
     system_prompt = weather_agent_config['prompt_config']['system_message'].format(
@@ -167,9 +176,6 @@ def weather_agent(messages: list[BaseMessage] | str):
 
 def _init_online_search_agent():
     online_search_agent_config = config['online_search_agent']
-    llm = ChatGoogleGenerativeAI(google_api_key=AI_API_KEY, 
-                                model=online_search_agent_config['llm_config']['model_name'],
-                                temperature=online_search_agent_config['llm_config']['temperature'])
 
     search = GoogleSearchAPIWrapper(google_api_key=MAPS_API_KEY, 
                                     google_cse_id=GOOGLE_CSE_ID)
@@ -179,7 +185,7 @@ def _init_online_search_agent():
     tools = [grounding_tool]
 
     tools_by_name = {tool.name: tool for tool in tools}
-    llm_with_tools = llm.bind_tools(tools)
+    llm_with_tools = _create_llm_with_tools(online_search_agent_config['llm_config'], tools)
 
 
     system_prompt = online_search_agent_config['prompt_config']['system_message'].format(
@@ -197,9 +203,6 @@ def online_search_agent(messages: list[BaseMessage] | str):
 
 def _init_code_agent():
     code_agent_config = config['code_agent']
-    llm = ChatGoogleGenerativeAI(google_api_key=AI_API_KEY, 
-                                model=code_agent_config['llm_config']['model_name'],
-                                temperature=code_agent_config['llm_config']['temperature'])
     
     python_repl = PythonREPL()
     # You can create the tool to pass to an agent
@@ -211,7 +214,7 @@ def _init_code_agent():
     tools = [repl_tool]
 
     tools_by_name = {tool.name: tool for tool in tools}
-    llm_with_tools = llm.bind_tools(tools)
+    llm_with_tools = _create_llm_with_tools(code_agent_config['llm_config'], tools)
 
 
     system_prompt = code_agent_config['prompt_config']['system_message']
@@ -228,13 +231,10 @@ def code_agent(messages: list[BaseMessage] | str):
 
 def _init_timer_agent():
     timer_agent_config = config['timer_agent']
-    llm = ChatGoogleGenerativeAI(google_api_key=AI_API_KEY, 
-                                model=timer_agent_config['llm_config']['model_name'],
-                                temperature=timer_agent_config['llm_config']['temperature'])
     tools = [add_timer, timer_data, convert_hours_to_seconds, convert_minutes_to_seconds]
 
     tools_by_name = {tool.name: tool for tool in tools}
-    llm_with_tools = llm.bind_tools(tools)
+    llm_with_tools = _create_llm_with_tools(timer_agent_config['llm_config'], tools)
 
 
     system_prompt = timer_agent_config['prompt_config']['system_message']
