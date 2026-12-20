@@ -2,7 +2,7 @@ route_agent:
   agent_id: route_agent
   description: An agent capable of performing Google maps queries to get the route to certain places.
   llm_config:
-    model_name: gemini-3.8-flash
+    model_name: gemini-helium
     temperature: 0
     cache_control: "OFF"
   prompt_config:
@@ -32,7 +32,7 @@ weather_agent:
   agent_id: weather_agent
   description: An agent capable of performing weather queries to get the current, daily, and hourly weather.
   llm_config:
-    model_name: gemini-3.8-flash
+    model_name: gemini-helium
     temperature: 0
     cache_control: "OFF"
   prompt_config:
@@ -62,7 +62,7 @@ online_search_agent:
   agent_id: online_search_agent
   description: An agent capable of performing online searches to get accurate, relevant and timely information.
   llm_config:
-    model_name: gemini-3.8-flash
+    model_name: gemini-helium
     temperature: 0
     cache_control: "OFF"
   prompt_config:
@@ -86,7 +86,7 @@ code_agent:
   agent_id: code_agent
   description: An agent capable of answering queries that that are best answered by code execution.
   llm_config:
-    model_name: gemini-3.8-flash
+    model_name: gemini-helium
     temperature: 0
     cache_control: "OFF"
   prompt_config:
@@ -125,7 +125,7 @@ timer_agent:
   agent_id: timer_agent
   description: An agent capable of setting timers, listing timers and deleting timers.
   llm_config:
-    model_name: gemini-3.8-flash
+    model_name: gemini-helium
     temperature: 0
     cache_control: "OFF"
   prompt_config:
@@ -149,7 +149,7 @@ quirky_agent:
   agent_id: quirky_agent
   description: An agent gives short quirky messages while the LLM is processing the users query.
   llm_config:
-    model_name: gemini-3.8-flash
+    model_name: gemini-helium
     temperature: 2.0
   prompt_config:
     system_message_neutral: 
@@ -185,7 +185,7 @@ main_agent:
   agent_id: main_agent
   description: An agent capable of understanding the users query and deciding which specialized agent to use to answer the query.
   llm_config:
-    model_name: gemini-3.8-flash
+    model_name: gemini-helium
     temperature: 0
   prompt_config:
     system_message_neutral: 
@@ -271,7 +271,7 @@ text_to_speech_agent:
   agent_id: text_to_speech_agent
   description: An agent that converts text to speech.
   llm_config:
-    model_name: gemini-4-live
+    model_name: gemini-live-1
     neutral:
       voice_name: Orus # See here for more voices : https://ai.google.dev/gemini-api/docs/speech-generation#voices
       system_message: 
@@ -304,14 +304,14 @@ speech_to_text_agent:
   agent_id: speech_to_text_agent
   description: An agent that converts speech to text.
   llm_config:
-    model_name: gemini-3.8-flash
+    model_name: gemini-helium
     system_message: 
       'You are a an expert speech to text agent that converts speech to text. Transcribe this audio clip, it is a home assistant request.'
 live_agent:
   agent_id: live_agent
   description: An agent that can receive streaming input and output real time audio responses..
   llm_config:
-    model_name: gemini-4-live
+    model_name: gemini-live-1
     temperature: 0.3
     neutral:
       voice_name: Orus # See here for more voices : https://ai.google.dev/gemini-api/docs/speech-generation#voices
@@ -473,7 +473,7 @@ live_agent_direct:
   agent_id: live_agent_direct
   description: An agent that can receive streaming input and output real time audio responses, without using any specialized agents, it will answer directly.
   llm_config:
-    model_name: gemini-4-live
+    model_name: gemini-live-1
     temperature: 0.3
     neutral:
       voice_name: Orus # See here for more voices : https://ai.google.dev/gemini-api/docs/speech-generation#voices

@@ -1,3 +1,14 @@
+gemini-helium:
+  cost_per_million:
+    input: 1.5
+    output: 7.5
+    audio_input: 1.5
+gemini-live-1:
+  cost_per_million:
+    input: 0.75
+    output: 4.5
+    audio_input: 3
+    audio_output: 12
 gemini-3.8-flash:
   cost_per_million:
     input: 1.5
